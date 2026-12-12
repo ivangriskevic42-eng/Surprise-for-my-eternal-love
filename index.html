@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Ангелины от Вани</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #10194d, #27398f);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .pin-input {
+      width: 100%;
+      max-width: 240px;
+      padding: 14px 16px;
+      font-size: 24px;
+      letter-spacing: 8px;
+      text-align: center;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .pin-input:focus {
+      border-color: #f5c542;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #f5c542;
+      color: #161e54;
+    }
+
+    .btn-yes {
+      background: #38c172;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 118, 118, 0.18);
+      border: 1px solid rgba(255, 158, 158, 0.6);
+      color: #ffe3e3;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .photo-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-3px);
+      border-color: #f5c542;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .photo-caption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #e2e8ff;
+    }
+
+    .choice-arena {
+      position: relative;
+      min-height: 270px;
+      margin-top: 18px;
+      padding-top: 8px;
+    }
+
+    #noBtn {
+      position: relative;
+      background: #e35d6a;
+      color: #ffffff;
+      transition: left 0.2s ease, top 0.2s ease;
+    }
+
+    #noBtn.moving {
+      position: fixed;
+      z-index: 50;
+      width: auto;
+      max-width: 260px;
+    }
+
+    .final-text {
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #fff8dc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЭКРАН 1: ПАРОЛЬ -->
+  <section id="pinScreen" class="screen active">
+    <div class="card">
+      <h1>Пароль</h1>
+      <input
+        id="pinInput"
+        class="pin-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="••••"
+        autocomplete="off"
+      />
+      <br />
+      <button id="pinSubmitBtn" class="btn btn-primary" type="button">Войти</button>
+      <div id="wrongPinBox" class="hint-box">
+        ты помнишь тот мартовский вечер
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: НАШИ ФОТОГРАФИИ -->
+  <section id="photosScreen" class="screen">
+    <div class="card">
+      <h2>Наши фотографии</h2>
+      <p style="margin: 0 0 12px; color: #dbe3ff; font-size: 14px;">
+        Нажми на любую фотографию
+      </p>
+      <!-- Замените src на ссылки/имена ваших фото в репозитории, например: photo1.jpg -->
+      <div id="photoGrid" class="photo-grid">
+        <div class="photo-item" onclick="openChoiceScreen()">
+          <img src="https://placehold.co/400x300/2b3e99/ffffff?text=Фото+1" alt="Фото 1" />
+          <div class="photo-caption">Наше фото 1</div>
+        </div>
+        <div class="photo-item" onclick="openChoiceScreen()">
+          <img src="https://placehold.co/400x300/2b3e99/ffffff?text=Фото+2" alt="Фото 2" />
+          <div class="photo-caption">Наше фото 2</div>
+        </div>
+        <div class="photo-item" onclick="openChoiceScreen()">
+          <img src="https://placehold.co/400x300/2b3e99/ffffff?text=Фото+3" alt="Фото 3" />
+          <div class="photo-caption">Наше фото 3</div>
+        </div>
+        <div class="photo-item" onclick="openChoiceScreen()">
+          <img src="https://placehold.co/400x300/2b3e99/ffffff?text=Фото+4" alt="Фото 4" />
+          <div class="photo-caption">Наше фото 4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ВЫБОР -->
+  <section id="choiceScreen" class="screen">
+    <div class="card">
+      <h2>Выбирай</h2>
+      <div class="choice-arena">
+        <button id="yesBtn" class="btn btn-yes" type="button" onclick="openFinalScreen()">
+          Я согласна поехать с тобой в Грузию
+        </button>
+        <br />
+        <button id="noBtn" class="btn" type="button" onclick="handleNoClick()">
+          Никуда я не поеду, иди нахер
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4: ФИНАЛ -->
+  <section id="finalScreen" class="screen">
+    <div class="card">
+      <p class="final-text">
+        Супер !!! Через некоторое время я скажу тебе точный план на поездку ! До встречи ❤️❤️❤️
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const CORRECT_PIN = "3003";
+
+    const noStageTexts = [
+      "Я сказала не поеду, отстань",
+      "Не знаю я, ты меня бесишь",
+      "Ццццц, и когда ты собираешься ехать? Ну я так просто спрашиваю если что"
+    ];
+
+    let noClickCount = 0;
+
+    const pinInput = document.getElementById("pinInput");
+    const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+    const wrongPinBox = document.getElementById("wrongPinBox");
+    const noBtn = document.getElementById("noBtn");
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    function checkPin() {
+      const value = pinInput.value.trim();
+      if (value === CORRECT_PIN) {
+        wrongPinBox.classList.remove("visible");
+        showScreen("photosScreen");
+      } else {
+        wrongPinBox.classList.add("visible");
+      }
+    }
+
+    pinSubmitBtn.addEventListener("click", checkPin);
+    pinInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        checkPin();
+      }
+    });
+
+    function openChoiceScreen() {
+      noClickCount = 0;
+      noBtn.classList.remove("moving");
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.textContent = "Никуда я не поеду, иди нахер";
+      showScreen("choiceScreen");
+    }
+
+    function moveNoButton() {
+      noBtn.classList.add("moving");
+
+      const pad = 16;
+      const btnWidth = noBtn.offsetWidth || 220;
+      const btnHeight = noBtn.offsetHeight || 50;
+
+      const maxX = Math.max(pad, window.innerWidth - btnWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnHeight - pad);
+
+      const randomX = Math.floor(pad + Math.random() * (maxX - pad));
+      const randomY = Math.floor(pad + Math.random() * (maxY - pad));
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    function handleNoClick() {
+      if (noClickCount < noStageTexts.length) {
+        noBtn.textContent = noStageTexts[noClickCount];
+        noClickCount += 1;
+        moveNoButton();
+      } else {
+        openFinalScreen();
+      }
+    }
+
+    function openFinalScreen() {
+      noBtn.classList.remove("moving");
+      showScreen("finalScreen");
+    }
+  </script>
+</body>
+</html>
