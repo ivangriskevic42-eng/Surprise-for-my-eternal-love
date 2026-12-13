@@ -2,31 +2,35 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Для Ангелины от Вани</title>
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(155deg, #ff85b8 0%, #ff4f9a 50%, #d82d7e 100%);
+      color: #ffffff;
+      overflow-x: hidden;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.35), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(255, 214, 236, 0.45), transparent 45%),
-        linear-gradient(155deg, #ff7eb3 0%, #ff4f9a 48%, #e03484 100%);
-      color: #ffffff;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 18px;
-      overflow-x: hidden;
+      min-height: 100dvh;
+      padding: 16px;
       position: relative;
     }
 
-    .bg-hearts {
+    /* Фоновые сердечки */
+    .hearts-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -34,88 +38,80 @@
       z-index: 0;
     }
 
-    .bg-hearts span {
+    .hearts-bg span {
       position: absolute;
       bottom: -40px;
-      font-size: 22px;
       opacity: 0.25;
-      animation: floatUp linear infinite;
+      animation: floatHeart linear infinite;
     }
 
-    .bg-hearts span:nth-child(1) { left: 8%; animation-duration: 9s; animation-delay: 0s; font-size: 20px; }
-    .bg-hearts span:nth-child(2) { left: 22%; animation-duration: 12s; animation-delay: 2s; font-size: 28px; }
-    .bg-hearts span:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 4s; font-size: 18px; }
-    .bg-hearts span:nth-child(4) { left: 58%; animation-duration: 13s; animation-delay: 1s; font-size: 26px; }
-    .bg-hearts span:nth-child(5) { left: 76%; animation-duration: 11s; animation-delay: 3s; font-size: 22px; }
-    .bg-hearts span:nth-child(6) { left: 90%; animation-duration: 14s; animation-delay: 5s; font-size: 24px; }
+    .hearts-bg span:nth-child(1) { left: 10%; font-size: 20px; animation-duration: 9s; }
+    .hearts-bg span:nth-child(2) { left: 28%; font-size: 26px; animation-duration: 12s; animation-delay: 2s; }
+    .hearts-bg span:nth-child(3) { left: 50%; font-size: 18px; animation-duration: 10s; animation-delay: 4s; }
+    .hearts-bg span:nth-child(4) { left: 72%; font-size: 24px; animation-duration: 11s; animation-delay: 1s; }
+    .hearts-bg span:nth-child(5) { left: 88%; font-size: 22px; animation-duration: 13s; animation-delay: 3s; }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.3;
-      }
-      85% {
-        opacity: 0.25;
-      }
-      100% {
-        transform: translateY(-110vh) rotate(25deg);
-        opacity: 0;
-      }
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.3; }
+      80% { opacity: 0.25; }
+      100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
     }
 
+    /* Экраны */
     .screen {
       display: none;
       width: 100%;
-      max-width: 500px;
-      text-align: center;
+      max-width: 460px;
       position: relative;
       z-index: 1;
     }
 
     .screen.active {
-      display: block;
-      animation: popIn 0.32s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeScale 0.28s ease;
     }
 
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
     }
 
+    /* Карточка */
     .card {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      width: 100%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
       border-radius: 26px;
-      padding: 24px;
+      padding: 28px 22px;
       backdrop-filter: blur(14px);
-      box-shadow: 0 20px 45px rgba(155, 18, 78, 0.35);
-    }
-
-    h1, h2 {
-      margin-top: 0;
-      margin-bottom: 14px;
-      text-shadow: 0 2px 10px rgba(140, 15, 70, 0.25);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(145, 16, 73, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
     }
 
     .badge {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.28);
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 12px;
     }
 
+    h1, h2 {
+      font-size: 26px;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(140, 15, 70, 0.25);
+    }
+
+    /* Поле пароля */
     .pin-input {
       width: 100%;
       max-width: 240px;
@@ -124,12 +120,10 @@
       letter-spacing: 8px;
       text-align: center;
       border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.24);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
       outline: none;
-      margin-bottom: 16px;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .pin-input::placeholder {
@@ -137,163 +131,148 @@
     }
 
     .pin-input:focus {
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.36);
       border-color: #ffffff;
-      transform: scale(1.02);
     }
 
+    /* Кнопки */
     .btn {
       width: 100%;
-      max-width: 290px;
-      padding: 14px 18px;
+      max-width: 300px;
+      padding: 15px 20px;
       border: none;
       border-radius: 16px;
       font-size: 16px;
       font-weight: 700;
+      line-height: 1.35;
       cursor: pointer;
-      .btn:hover {
-      filter: brightness(1.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .btn-primary {
+    .btn-white {
       background: #ffffff;
-      color: #d82b79;
-      box-shadow: 0 8px 20px rgba(145, 16, 73, 0.25);
-    }
-
-    .btn-yes {
-      background: linear-gradient(135deg, #ff9ed2, #ff5ca8);
+      color: #d82d7e;
+      .btn-yes {
+      background: linear-gradient(135deg, #ff9fd3, #ff5aa7);
       color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 10px 24px rgba(165, 18, 82, 0.32);
-      margin-bottom: 14px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(160, 18, 80, 0.32);
     }
 
+    /* Табличка ошибки пароля */
     .hint-box {
       display: none;
-      margin-top: 18px;
-      padding: 16px;
+      width: 100%;
+      padding: 14px 16px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.26);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1.5px solid #ffffff;
       font-size: 16px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(145, 16, 73, 0.2);
+      color: #ffffff;
     }
 
     .hint-box.visible {
       display: block;
-      animation: popIn 0.25s ease;
+      animation: fadeScale 0.22s ease;
     }
 
-    .single-photo-screen {
-      max-width: 560px;
+    /* Экран с одной большой фотографией */
+    .photo-card {
+      padding: 14px;
+      gap: 12px;
     }
 
-    .single-photo-card {
-      padding: 18px;
-    }
-
-    .photo-stage {
+    .photo-wrapper {
       position: relative;
       width: 100%;
-      height: 70vh;
+      height: 72dvh;
       min-height: 360px;
       max-height: 680px;
       border-radius: 20px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 14px 32px rgba(135, 14, 68, 0.35);
-      background: rgba(255, 255, 255, 0.18);
       cursor: pointer;
+      background: rgba(255, 255, 255, 0.18);
     }
 
-    .photo-stage img {
+    .photo-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
     }
 
-    .photo-stage:hover img {
-      transform: scale(1.02);
-    }
-
-    .photo-overlay-hint {
+    .photo-caption {
       position: absolute;
       left: 12px;
       right: 12px;
       bottom: 12px;
       padding: 10px 14px;
       border-radius: 14px;
-      background: rgba(185, 24, 92, 0.72);
+      background: rgba(185, 24, 92, 0.78);
       backdrop-filter: blur(6px);
       font-size: 14px;
       font-weight: 600;
-      color: #ffffff;
     }
 
-    /* Арена строго ограничена карточкой */
+    /* Экран выбора */
     .choice-arena {
       position: relative;
       width: 100%;
-      min-height: 340px;
-      margin-top: 14px;
-      padding: 8px;
+      height: 260px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
       overflow: hidden;
     }
 
     #noBtn {
-      position: relative;
-      display: inline-block;
-      max-width: calc(100% - 16px);
       width: auto;
-      min-width: 160px;
-      padding: 12px 16px;
-      font-size: 14px;
-      line-height: 1.3;
-      background: rgba(255, 255, 255, 0.26);
+      max-width: calc(100% - 24px);
+      padding: 13px 16px;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.28);
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 1.5px solid #ffffff;
       transition: left 0.22s ease, top 0.22s ease;
     }
 
-    #noBtn.moving {
+    #noBtn.floating {
       position: absolute;
-      z-index: 20;
-      background: #ff4493;
-      box-shadow: 0 10px 24px rgba(145, 16, 73, 0.4);
+      background: #ff3d90;
+      box-shadow: 0 10px 24px rgba(145, 16, 73, 0.42);
     }
 
+    /* Финал */
     .final-text {
       font-size: 20px;
       line-height: 1.55;
       font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(140, 15, 70, 0.25);
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-hearts" aria-hidden="true">
+  <div class="hearts-bg" aria-hidden="true">
     <span>💗</span>
     <span>💖</span>
     <span>🌸</span>
     <span>💕</span>
-    <span>💗</span>
     <span>✨</span>
   </div>
 
-  <!-- ЭКРАН 1: ПАРОЛЬ -->
+  <!-- 1. ЭКРАН ПАРОЛЯ -->
   <section id="pinScreen" class="screen active">
     <div class="card">
       <div class="badge">Для Ангелины от Вани 💕</div>
@@ -307,8 +286,7 @@
         placeholder="••••"
         autocomplete="off"
       />
-      <br />
-      <button id="pinSubmitBtn" class="btn btn-primary" type="button">Войти</button>
+      <button id="pinBtn" class="btn btn-white" type="button">Войти</button>
 
       <div id="wrongPinBox" class="hint-box">
         ты помнишь тот мартовский вечер
@@ -316,40 +294,37 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 2: ОДНА ФОТОГРАФИЯ ПОЧТИ НА ВЕСЬ ЭКРАН -->
-  <section id="photosScreen" class="screen single-photo-screen">
-    <div class="card single-photo-card">
-      <h2>Наше фото 🌸</h2>
-      <div class="photo-stage" onclick="openChoiceScreen()">
+  <!-- 2. ЭКРАН ФОТО -->
+  <section id="photoScreen" class="screen">
+    <div class="card photo-card">
+      <div class="photo-wrapper" onclick="goToChoice()">
         <img src="3341.jpg" alt="Наше фото" />
-        <div class="photo-overlay-hint">
-          Нажми на фото, чтобы продолжить 💖
-        </div>
+        <div class="photo-caption">Нажми на фото 💖</div>
       </div>
     </div>
   </section>
 
-  <!-- ЭКРАН 3: ВЫБОР -->
+  <!-- 3. ЭКРАН ВЫБОРА -->
   <section id="choiceScreen" class="screen">
     <div class="card">
-      <div class="badge">Маленький вопрос 🌸</div>
+      <div class="badge">Вопрос для тебя 🌸</div>
       <h2>Выбирай</h2>
+
+      <button class="btn btn-yes" type="button" onclick="goToFinal()">
+        Я согласна поехать с тобой в Грузию
+      </button>
+
       <div id="choiceArena" class="choice-arena">
-        <button id="yesBtn" class="btn btn-yes" type="button" onclick="openFinalScreen()">
-          Я согласна поехать с тобой в Грузию
-        </button>
-        <br />
-        <button id="noBtn" class="btn" type="button" onclick="handleNoClick()">
+        <button id="noBtn" class="btn" type="button" onclick="onNoClick()">
           Никуда я не поеду, иди нахер
         </button>
       </div>
     </div>
   </section>
-
-  <!-- ЭКРАН 4: ФИНАЛ -->
+  <!-- 4. ФИНАЛЬНЫЙ ЭКРАН -->
   <section id="finalScreen" class="screen">
     <div class="card">
-      <div class="badge">Ура! ✨</div>
+      <div class="badge">Ура! ❤️</div>
       <p class="final-text">
         Супер !!! Через некоторое время я скажу тебе точный план на поездку ! До встречи ❤️❤️❤️
       </p>
@@ -357,111 +332,103 @@
   </section>
 
   <script>
-    const CORRECT_PIN = "3003";
+    const SECRET_PIN = "3003";
 
-    const noStageTexts = [
+    const noPhrases = [
       "Я сказала не поеду, отстань",
       "Не знаю я, ты меня бесишь",
       "Ццццц, и когда ты собираешься ехать? Ну я так просто спрашиваю если что"
     ];
 
-    let noClickCount = 0;
-    let lastPos = null;
+    let step = 0;
+    let lastX = null;
+    let lastY = null;
 
     const pinInput = document.getElementById("pinInput");
-    const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+    const pinBtn = document.getElementById("pinBtn");
     const wrongPinBox = document.getElementById("wrongPinBox");
     const choiceArena = document.getElementById("choiceArena");
-    const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
 
-    function showScreen(screenId) {
-      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
+    function switchScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
     }
 
-    function checkPin() {
-      const value = pinInput.value.trim();
-      if (value === CORRECT_PIN) {
+    function verifyPin() {
+      if (pinInput.value.trim() === SECRET_PIN) {
         wrongPinBox.classList.remove("visible");
-        showScreen("photosScreen");
+        pinInput.blur();
+        switchScreen("photoScreen");
       } else {
         wrongPinBox.classList.add("visible");
       }
     }
 
-    pinSubmitBtn.addEventListener("click", checkPin);
-    pinInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        checkPin();
-      }
+    pinBtn.addEventListener("click", verifyPin);
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
     });
 
-    function openChoiceScreen() {
-      noClickCount = 0;
-      lastPos = null;
-      noBtn.classList.remove("moving");
+    function goToChoice() {
+      step = 0;
+      lastX = null;
+      lastY = null;
+      noBtn.classList.remove("floating");
       noBtn.style.left = "";
       noBtn.style.top = "";
       noBtn.textContent = "Никуда я не поеду, иди нахер";
-      showScreen("choiceScreen");
+      switchScreen("choiceScreen");
     }
 
-    function moveNoButtonInsideArena() {
-      noBtn.classList.add("moving");
+    function moveNoBtn() {
+      noBtn.classList.add("floating");
 
-      // Даём браузеру пересчитать размеры кнопки после смены текста
-      requestAnimationFrame(() => {
-        const pad = 10;
-        const arenaWidth = choiceArena.clientWidth;
-        const arenaHeight = choiceArena.clientHeight;
-        const btnWidth = Math.min(noBtn.offsetWidth, arenaWidth - pad * 2);
-        const btnHeight = noBtn.offsetHeight;
+      const pad = 12;
+      const arenaW = choiceArena.clientWidth;
+      const arenaH = choiceArena.clientHeight;
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
 
-        // Верхняя зона занята кнопкой согласия — смещаем побег ниже неё, чтобы рамки не наезжали
-        const yesBottom = yesBtn.offsetTop + yesBtn.offsetHeight + 12;
-        const minY = Math.min(yesBottom, Math.max(pad, arenaHeight - btnHeight - pad));
-        const maxX = Math.max(pad, arenaWidth - btnWidth - pad);
-        const maxY = Math.max(minY, arenaHeight - btnHeight - pad);
+      const maxX = Math.max(pad, arenaW - btnW - pad);
+      const maxY = Math.max(pad, arenaH - btnH - pad);
 
-        let nextX = pad;
-        let nextY = minY;
+      let x = pad;
+      let y = pad;
 
-        for (let attempt = 0; attempt < 12; attempt++) {
-          const candidateX = Math.floor(pad + Math.random() * Math.max(1, maxX - pad));
-          const candidateY = Math.floor(minY + Math.random() * Math.max(1, maxY - minY));
-          if (!lastPos || Math.hypot(candidateX - lastPos.x, candidateY - lastPos.y) > 45) {
-            nextX = candidateX;
-            nextY = candidateY;
-            break;
-          }
-          nextX = candidateX;
-          nextY = candidateY;
+      for (let i = 0; i < 15; i++) {
+        const rx = Math.floor(pad + Math.random() * (maxX - pad + 1));
+        const ry = Math.floor(pad + Math.random() * (maxY - pad + 1));
+        if (lastX === null || Math.hypot(rx - lastX, ry - lastY) > 50) {
+          x = rx;
+          y = ry;
+          break;
         }
+        x = rx;
+        y = ry;
+      }
 
-        lastPos = { x: nextX, y: nextY };
-        noBtn.style.left = nextX + "px";
-        noBtn.style.top = nextY + "px";
-      });
+      lastX = x;
+      lastY = y;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
     }
 
-    function handleNoClick() {
-      if (noClickCount < noStageTexts.length) {
-        noBtn.textContent = noStageTexts[noClickCount];
-        noClickCount += 1;
-        moveNoButtonInsideArena();
+    function onNoClick() {
+      if (step < noPhrases.length) {
+        noBtn.textContent = noPhrases[step];
+        step += 1;
+        requestAnimationFrame(moveNoBtn);
       } else {
-        openFinalScreen();
+        goToFinal();
       }
     }
 
-    function openFinalScreen() {
-      noBtn.classList.remove("moving");
-      showScreen("finalScreen");
+    function goToFinal() {
+      switchScreen("finalScreen");
     }
   </script>
 </body>
 </html>
-      
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      box-shadow: 0 8px 20px rgba(145, 16, 73, 0.25);
     }
