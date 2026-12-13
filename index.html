@@ -151,11 +151,8 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
-    }
-    .btn:hover {
+      .btn:hover {
       filter: brightness(1.04);
-      transform: translateY(-2px);
     }
 
     .btn:active {
@@ -194,7 +191,6 @@
       animation: popIn 0.25s ease;
     }
 
-    /* Одна фотография почти на весь экран */
     .single-photo-screen {
       max-width: 560px;
     }
@@ -243,26 +239,36 @@
       color: #ffffff;
     }
 
+    /* Арена строго ограничена карточкой */
     .choice-arena {
       position: relative;
-      min-height: 270px;
-      margin-top: 18px;
-      padding-top: 8px;
+      width: 100%;
+      min-height: 340px;
+      margin-top: 14px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
 
     #noBtn {
       position: relative;
+      display: inline-block;
+      max-width: calc(100% - 16px);
+      width: auto;
+      min-width: 160px;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.3;
       background: rgba(255, 255, 255, 0.26);
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.75);
-      transition: left 0.2s ease, top 0.2s ease;
+      transition: left 0.22s ease, top 0.22s ease;
     }
 
     #noBtn.moving {
-      position: fixed;
-      z-index: 50;
-      width: auto;
-      max-width: 260px;
+      position: absolute;
+      z-index: 20;
       background: #ff4493;
       box-shadow: 0 10px 24px rgba(145, 16, 73, 0.4);
     }
@@ -322,12 +328,13 @@
       </div>
     </div>
   </section>
+
   <!-- ЭКРАН 3: ВЫБОР -->
   <section id="choiceScreen" class="screen">
     <div class="card">
       <div class="badge">Маленький вопрос 🌸</div>
       <h2>Выбирай</h2>
-      <div class="choice-arena">
+      <div id="choiceArena" class="choice-arena">
         <button id="yesBtn" class="btn btn-yes" type="button" onclick="openFinalScreen()">
           Я согласна поехать с тобой в Грузию
         </button>
@@ -359,10 +366,13 @@
     ];
 
     let noClickCount = 0;
+    let lastPos = null;
 
     const pinInput = document.getElementById("pinInput");
     const pinSubmitBtn = document.getElementById("pinSubmitBtn");
     const wrongPinBox = document.getElementById("wrongPinBox");
+    const choiceArena = document.getElementById("choiceArena");
+    const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
 
     function showScreen(screenId) {
@@ -389,6 +399,7 @@
 
     function openChoiceScreen() {
       noClickCount = 0;
+      lastPos = null;
       noBtn.classList.remove("moving");
       noBtn.style.left = "";
       noBtn.style.top = "";
@@ -396,28 +407,49 @@
       showScreen("choiceScreen");
     }
 
-    function moveNoButton() {
+    function moveNoButtonInsideArena() {
       noBtn.classList.add("moving");
 
-      const pad = 16;
-      const btnWidth = noBtn.offsetWidth || 220;
-      const btnHeight = noBtn.offsetHeight || 50;
+      // Даём браузеру пересчитать размеры кнопки после смены текста
+      requestAnimationFrame(() => {
+        const pad = 10;
+        const arenaWidth = choiceArena.clientWidth;
+        const arenaHeight = choiceArena.clientHeight;
+        const btnWidth = Math.min(noBtn.offsetWidth, arenaWidth - pad * 2);
+        const btnHeight = noBtn.offsetHeight;
 
-      const maxX = Math.max(pad, window.innerWidth - btnWidth - pad);
-      const maxY = Math.max(pad, window.innerHeight - btnHeight - pad);
+        // Верхняя зона занята кнопкой согласия — смещаем побег ниже неё, чтобы рамки не наезжали
+        const yesBottom = yesBtn.offsetTop + yesBtn.offsetHeight + 12;
+        const minY = Math.min(yesBottom, Math.max(pad, arenaHeight - btnHeight - pad));
+        const maxX = Math.max(pad, arenaWidth - btnWidth - pad);
+        const maxY = Math.max(minY, arenaHeight - btnHeight - pad);
 
-      const randomX = Math.floor(pad + Math.random() * (maxX - pad));
-      const randomY = Math.floor(pad + Math.random() * (maxY - pad));
+        let nextX = pad;
+        let nextY = minY;
 
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
+        for (let attempt = 0; attempt < 12; attempt++) {
+          const candidateX = Math.floor(pad + Math.random() * Math.max(1, maxX - pad));
+          const candidateY = Math.floor(minY + Math.random() * Math.max(1, maxY - minY));
+          if (!lastPos || Math.hypot(candidateX - lastPos.x, candidateY - lastPos.y) > 45) {
+            nextX = candidateX;
+            nextY = candidateY;
+            break;
+          }
+          nextX = candidateX;
+          nextY = candidateY;
+        }
+
+        lastPos = { x: nextX, y: nextY };
+        noBtn.style.left = nextX + "px";
+        noBtn.style.top = nextY + "px";
+      });
     }
 
     function handleNoClick() {
       if (noClickCount < noStageTexts.length) {
         noBtn.textContent = noStageTexts[noClickCount];
         noClickCount += 1;
-        moveNoButton();
+        moveNoButtonInsideArena();
       } else {
         openFinalScreen();
       }
@@ -430,3 +462,6 @@
   </script>
 </body>
 </html>
+      
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
