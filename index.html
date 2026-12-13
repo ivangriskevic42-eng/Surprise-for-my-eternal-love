@@ -29,7 +29,6 @@
       position: relative;
     }
 
-    /* Фоновые сердечки */
     .hearts-bg {
       position: fixed;
       inset: 0;
@@ -58,7 +57,6 @@
       100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
     }
 
-    /* Экраны */
     .screen {
       display: none;
       width: 100%;
@@ -79,7 +77,6 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Карточка */
     .card {
       width: 100%;
       background: rgba(255, 255, 255, 0.22);
@@ -111,7 +108,6 @@
       text-shadow: 0 2px 8px rgba(140, 15, 70, 0.25);
     }
 
-    /* Поле пароля */
     .pin-input {
       width: 100%;
       max-width: 240px;
@@ -135,7 +131,6 @@
       border-color: #ffffff;
     }
 
-    /* Кнопки */
     .btn {
       width: 100%;
       max-width: 300px;
@@ -164,7 +159,6 @@
       box-shadow: 0 10px 24px rgba(160, 18, 80, 0.32);
     }
 
-    /* Табличка ошибки пароля */
     .hint-box {
       display: none;
       width: 100%;
@@ -182,7 +176,6 @@
       animation: fadeScale 0.22s ease;
     }
 
-    /* Экран с одной большой фотографией */
     .photo-card {
       padding: 14px;
       gap: 12px;
@@ -222,7 +215,6 @@
       font-weight: 600;
     }
 
-    /* Экран выбора */
     .choice-arena {
       position: relative;
       width: 100%;
@@ -254,7 +246,6 @@
       box-shadow: 0 10px 24px rgba(145, 16, 73, 0.42);
     }
 
-    /* Финал */
     .final-text {
       font-size: 20px;
       line-height: 1.55;
@@ -272,7 +263,6 @@
     <span>✨</span>
   </div>
 
-  <!-- 1. ЭКРАН ПАРОЛЯ -->
   <section id="pinScreen" class="screen active">
     <div class="card">
       <div class="badge">Для Ангелины от Вани 💕</div>
@@ -294,7 +284,6 @@
     </div>
   </section>
 
-  <!-- 2. ЭКРАН ФОТО -->
   <section id="photoScreen" class="screen">
     <div class="card photo-card">
       <div class="photo-wrapper" onclick="goToChoice()">
@@ -304,7 +293,6 @@
     </div>
   </section>
 
-  <!-- 3. ЭКРАН ВЫБОРА -->
   <section id="choiceScreen" class="screen">
     <div class="card">
       <div class="badge">Вопрос для тебя 🌸</div>
@@ -321,7 +309,7 @@
       </div>
     </div>
   </section>
-  <!-- 4. ФИНАЛЬНЫЙ ЭКРАН -->
+
   <section id="finalScreen" class="screen">
     <div class="card">
       <div class="badge">Ура! ❤️</div>
@@ -333,7 +321,6 @@
 
   <script>
     const SECRET_PIN = "3003";
-
     const noPhrases = [
       "Я сказала не поеду, отстань",
       "Не знаю я, ты меня бесишь",
